@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soletrando Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4ff;--card:#fff;--tx:#1f2552;--mut:#6c74a6;--bd:#dfe2f7;--soft:#e9ebfc;--ok:#1fa971;--no:#e5486a;--ink:#2b2f77;--pen:#ffd23f;--pen2:#ffb703;--warn:#fff1c7;--wtx:#7a5500;--tile:#eef0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#12142b;--card:#1d2145;--tx:#eef0ff;--mut:#9aa2d6;--bd:#2f3566;--soft:#272c58;--ok:#4be0a0;--no:#ff7b97;--ink:#8f94ff;--warn:#3b3112;--wtx:#ffe08a;--tile:#272c58}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--bg:#12142b;--card:#1d2145;--tx:#eef0ff;--mut:#9aa2d6;--bd:#2f3566;--soft:#272c58;--ok:#4be0a0;--no:#ff7b97;--ink:#8f94ff;--warn:#3b3112;--wtx:#ffe08a;--tile:#272c58}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 14px 30px;max-width:500px;margin-inline:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pen2);outline-offset:2px}
+.hid{display:none!important}
+header{margin:0 -14px 14px;padding:20px 18px 18px;background:var(--ink);color:#fff;border-radius:0 0 26px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+:root[data-theme="dark"] header{color:#12142b}
+h1{font:700 27px/1 Fredoka,sans-serif;margin:0}
+h1 small{display:block;font:600 12px Nunito,sans-serif;opacity:.8;margin-top:6px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.tabs{display:flex;background:var(--soft);border-radius:16px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px;border-radius:12px;font-size:13px;font-weight:700}
+.tabs button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 8px rgba(60,70,150,.18)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--mut);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700}
+.chip.on{background:var(--pen);color:#3b2e00;border-color:var(--pen2)}
+.warn{background:var(--warn);color:var(--wtx);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.wheelbox{position:relative;width:100%;max-width:330px;margin:8px auto 0;filter:drop-shadow(0 10px 16px rgba(60,70,150,.28))}
+canvas{width:100%;height:auto;display:block}
+.ptr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid var(--no);z-index:2}
+.big{display:block;width:100%;margin:18px 0 14px;padding:15px;font:600 19px Fredoka,sans-serif;border:0;border-radius:18px;color:#3b2e00;background:var(--pen);box-shadow:0 6px 0 var(--pen2)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pen2)}
+.big:disabled{opacity:.6}
+.info{text-align:center;color:var(--mut);font-size:14px;margin:6px 0}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:22px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(60,70,150,.1)}
+.num{color:var(--mut);font-size:13px;font-weight:600}
+.tiles{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:12px 0 6px}
+.t{width:30px;height:38px;border-radius:9px;background:var(--tile);border:1.5px solid var(--bd);display:grid;place-items:center;font:600 20px Fredoka,sans-serif}
+.t.ok{background:var(--ok);border-color:var(--ok);color:#fff}.t.no{background:var(--no);border-color:var(--no);color:#fff}.t.hi{border-color:var(--pen2);background:var(--pen);color:#3b2e00}
+.mean{font-size:18px;color:var(--ok);font-weight:700;min-height:26px}
+.hint{font-size:13px;color:var(--mut);min-height:19px}
+.timer{font-size:14px;font-weight:700;color:var(--no);min-height:20px}
+.row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.row button,.self button{border:1.5px solid var(--bd);background:var(--soft);border-radius:12px;padding:9px 11px;font-size:13px;font-weight:600}
+.ans{display:flex;gap:7px;margin-top:14px}
+.ans input{flex:1;min-width:0;border:2px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:14px;padding:12px 13px;font:600 18px Fredoka,sans-serif;text-transform:uppercase;letter-spacing:2px}
+.ans button,.nx{border:0;border-radius:14px;padding:0 18px;font-weight:700;background:var(--ink);color:#fff}
+:root[data-theme="dark"] .ans button,:root[data-theme="dark"] .nx{color:#12142b}
+.nx{width:100%;padding:13px;margin-top:10px;font-size:16px}
+.mic{display:block;width:100%;margin-top:12px;padding:15px;border-radius:16px;border:2px dashed var(--ink);background:var(--soft);font:600 17px Fredoka,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mic.live{background:var(--no);border:2px solid var(--no);color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(229,72,106,.22)}}
+@media (prefers-reduced-motion:reduce){.mic.live{animation:none}}
+.mst{font-size:13px;color:var(--mut);margin-top:7px;min-height:18px;line-height:1.4}.mst.bad{color:var(--no);font-weight:600}
+.self{display:flex;gap:7px;margin-top:10px}.self button{flex:1}
+.fb{margin-top:10px;font-weight:700;font-size:16px;min-height:22px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.set{margin-top:14px;background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:12px 14px;font-size:14px}
+.set summary{font-weight:700;cursor:pointer}
+.set .r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px}
+.set select,.set button{border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;max-width:55%}
+.li{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.li b{letter-spacing:1px;flex:1;text-align:left}.li i{color:var(--mut);font-style:normal;font-size:12px;width:22px}
+.li span{color:var(--ok);font-size:13px;font-weight:600}.li button{border:0;background:var(--soft);border-radius:9px;padding:6px 8px}
+.sum{font:700 46px Fredoka,sans-serif;margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grid div{background:var(--soft);border-radius:14px;padding:12px}.grid b{display:block;font:700 26px Fredoka,sans-serif}.grid span{font-size:12px;color:var(--mut)}
+.st{font-size:12px;color:var(--mut);text-align:center;margin-top:8px;min-height:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Soletrando Pro<small>8º e 9º ano · inglês</small></h1>
+  <div class="pills"><span class="pill" id="sOk"></span><span class="pill" id="sNo"></span><span class="pill" id="sSt"></span></div>
+</header>
+<div class="tabs" id="tabs"><button data-t="r" class="on">🎡 Roleta</button><button data-t="p">📝 Prova</button><button data-t="l">📚 Lista</button><button data-t="g">📊 Progresso</button></div>
+<div class="warn hid" id="warn"></div>
+<div class="chips" id="chips"></div>
+
+<div id="vR"><div class="wheelbox"><div class="ptr"></div><canvas id="c" width="680" height="680"></canvas></div><button class="big" id="spin">Girar a roleta</button></div>
+<div id="vP" class="hid"><div class="info" id="pinfo"></div><button class="big" id="start">Começar prova</button></div>
+<div id="vL" class="hid"><div class="row" style="margin:0 0 10px"><button class="chip" id="hw">Esconder palavras</button><button class="chip" id="hm">Esconder significados</button></div><div id="list"></div></div>
+<div id="vG" class="hid"></div>
+
+<div class="card" id="card"><div class="num">Gire a roleta para sortear uma palavra</div></div>
+
+<details class="set">
+  <summary>⚙️ Configurações</summary>
+  <div class="r"><span>Pergunta</span><select id="q"><option value="v">🔊 Só voz</option><option value="b">Voz + significado</option><option value="m">🇧🇷 Só significado</option></select></div>
+  <div class="r"><span>Resposta</span><select id="am"><option value="2">⌨️ Digitar e 🎤 falar</option><option value="1">⌨️ Só digitar</option><option value="3">🎤 Só falar</option></select></div>
+  <div class="r"><span>Velocidade da voz</span><select id="sp"><option value=".85">Normal</option><option value=".6">Lenta</option><option value="1">Rápida</option></select></div>
+  <div class="r"><span>Sotaque</span><select id="acc"><option value="en-US">Americano</option><option value="en-GB">Britânico</option></select></div>
+  <div class="r"><span>Voz</span><select id="vc"><option value="">Automática</option></select></div>
+  <div class="r"><span>Tempo por palavra</span><select id="tm"><option value="0">Sem limite</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">60 s</option></select></div>
+  <div class="r"><span>Palavras na prova</span><select id="ex"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0">Todas</option></select></div>
+  <div class="r"><span>Tema</span><select id="th"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+  <div class="r"><span>Não repetir na roleta</span><input type="checkbox" id="norep" checked></div>
+  <div class="r"><span>Testar o som</span><button id="test">🔊 Testar</button></div>
+  <div class="r"><span>Zerar tudo</span><button id="reset">Reiniciar</button></div>
+</details>
+<div class="st" id="st"></div>
+
+<script>
+// [palavra, significado, rodada, id, grafia alternativa aceita]
+const W=[["FAMILY","Família",1],["MORNING","Manhã",1],["COUNTRY","País",1],["WINDOW","Janela",1],["HOLIDAY","Feriado/férias",1],["BROTHER","Irmão",1],["TEACHER","Professor(a)",1],["SISTER","Irmã",1],["STUDENT","Estudante",1],["KITCHEN","Cozinha",1],["FRIEND","Amigo(a)",1],["SCHOOL","Escola",1],["WEEKEND","Fim de semana",1],
+["BEAUTIFUL","Bonito(a)",2],["HOMEWORK","Tarefa de casa",2],["IMPORTANT","Importante",2],["TOGETHER","Juntos",2],["DIFFERENT","Diferente",2],["SOMETIMES","Às vezes",2],["LANGUAGE","Idioma/língua",2],["HOSPITAL","Hospital",2],["COMPUTER","Computador",2],["VACATION","Férias",2],["FAVORITE","Favorito(a)",2,"FAVOURITE"],["TOMORROW","Amanhã",2],["YESTERDAY","Ontem",2],
+["KNOWLEDGE","Conhecimento",3],["NEIGHBOR","Vizinho(a)",3,"NEIGHBOUR"],["EDUCATION","Educação",3],["LIBRARY","Biblioteca",3],["ENVIRONMENT","Meio ambiente",3],["FEBRUARY","Fevereiro",3],["EXERCISE","Exercício",3],["WEDNESDAY","Quarta-feira",3],["EXPERIENCE","Experiência",3],["THOUSAND","Mil",3],["RESTAURANT","Restaurante",3],["TEMPERATURE","Temperatura",3],
+["RESPONSIBILITY","Responsabilidade",4],["ACHIEVEMENT","Conquista",4],["OPPORTUNITY","Oportunidade",4],["INDEPENDENT","Independente",4],["CONGRATULATIONS","Parabéns",4],["SUCCESSFUL","Bem-sucedido(a)",4],["DEVELOPMENT","Desenvolvimento",4],["ENVIRONMENTAL","Ambiental",4],["COMMUNICATION","Comunicação",4],["DETERMINATION","Determinação",4],
+["CHALLENGE","Desafio",5],["OPINION","Opinião",5],["CREATIVITY","Criatividade",5],["TECHNOLOGY","Tecnologia",5],["CONFIDENCE","Confiança",5],["ENTHUSIASM","Entusiasmo",5],["SCHEDULE","Cronograma/horário",5]];
+W.forEach((w,i)=>{w[4]=w[3];w[3]=i+1});
+const $=id=>document.getElementById(id);
+const names={0:"Todas",1:"1ª Aquecimento",2:"2ª Intermediário",3:"3ª Desafio",4:"Final",5:"Desempate",6:"Só as que errei"};
+const cols=["#bcd0ff","#ffd0dc","#c9efbb","#ffe6a8","#d8c9ff","#bfeee6","#ffd6bd","#e4efb0"];
+let tab="r",round=0,used=new Set(),rot=0,spinning=false,cur=null,missed=new Set(),S={},exam=null,T=null,left=0,hideW=false,hideM=false,voices=[];
+let ST={ok:0,no:0,streak:0,best:0,hist:[]};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+missed=new Set(ld("sp_miss",[]));ST=Object.assign(ST,ld("sp_st",{}));
+const saveM=()=>sv("sp_miss",[...missed]),saveS=()=>sv("sp_st",ST);
+/* ---------- configurações salvas ---------- */
+const SETS=["q","am","sp","acc","vc","tm","ex","th"];
+function loadSet(){const o=ld("sp_set",{});SETS.forEach(k=>{if(o[k]!=null&&[...$(k).options].some(x=>x.value==o[k]))$(k).value=o[k]});if(o.nr===false)$("norep").checked=false;applyTheme()}
+function saveSet(){const o={nr:$("norep").checked};SETS.forEach(k=>o[k]=$(k).value);sv("sp_set",o)}
+function applyTheme(){const t=$("th").value;if(t=="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t)}
+SETS.forEach(k=>$(k).onchange=()=>{saveSet();if(k=="th")applyTheme();if(k=="am"&&cur)render();if(k=="ex")info()});
+/* ---------- conferência (tolera espaços, hífens, acentos e maiúsculas) ---------- */
+const norm=s=>String(s||"").normalize("NFD").toUpperCase().replace(/[^A-Z]/g,"");
+const match=(w,a)=>{a=norm(a);return a!==""&&(a===w[0]||(w[4]&&a===w[4]))};
+const inRound=w=>round==0||(round==6?missed.has(w[3]):w[2]==round);
+function pool(){return W.filter(w=>inRound(w)&&(!$("norep").checked||!used.has(w[3])))}
+function status(t){$("st").textContent=t||""}
+/* ---------- voz (fala) ---------- */
+const hasTTS=()=>("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+function lv(){try{voices=hasTTS()?speechSynthesis.getVoices():[]}catch(e){voices=[]}
+  const sel=$("vc"),old=sel.value;sel.innerHTML='<option value="">Automática</option>';
+  voices.filter(v=>/^en/i.test(v.lang)).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name.replace(/Google |English /g,"")+" ("+v.lang.replace("_","-")+")";sel.appendChild(o)});
+  const s=ld("sp_set",{}).vc;sel.value=[...sel.options].some(x=>x.value==(old||s))?(old||s):""}
+if(hasTTS()){lv();speechSynthesis.onvoiceschanged=lv}
+function utter(text,rate,vol){
+  const lang=$("acc").value,pick=$("vc").value;
+  const v=voices.find(x=>x.name==pick)||voices.find(x=>x.lang.replace("_","-").toLowerCase()==lang.toLowerCase())||voices.find(x=>/^en/i.test(x.lang));
+  const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=v?v.lang:lang;
+  u.rate=rate==null?+$("sp").value:rate;u.volume=vol==null?1:vol;return u}
+function say(text,rate,vol){
+  if(!hasTTS()){diag();return}
+  try{const s=speechSynthesis;s.cancel();const u=utter(text,rate,vol);
+    u.onstart=()=>status("🔊 Tocando…");u.onend=()=>status("");
+    u.onerror=()=>status("Não deu para tocar. Confira o volume e a saída de texto para voz do celular.");
+    s.resume();s.speak(u)}catch(e){status("Falha ao tocar o áudio. Tente no Chrome.")}}
+function spellWord(text){
+  if(!hasTTS()){say(text);return}
+  const s=speechSynthesis;s.cancel();const L=text.split("");
+  L.forEach((l,i)=>{const u=utter(l,.7,1);
+    u.onstart=()=>{status("🔤 "+l);hiLetter(i)};
+    if(i==L.length-1)u.onend=()=>{status("");hiLetter(-1)};
+    s.speak(u)});s.resume()}
+function hiLetter(i){document.querySelectorAll("#card .t").forEach((t,k)=>t.classList.toggle("hi",k==i))}
+function diag(){const bad=!hasTTS();
+  $("warn").classList.toggle("hid",!bad);
+  if(bad)$("warn").innerHTML="<b>🔇 Voz não disponível.</b><br>Abra no Google Chrome. No Android, confira em Configurações › Idioma › Saída de texto para voz e ative o mecanismo do Google.";
+  return bad}
+setTimeout(diag,500);
+/* ---------- microfone (segurar ou tocar para falar) ---------- */
+const LT={bee:"b",be:"b",see:"c",sea:"c",dee:"d",gee:"g",jay:"j",kay:"k",okay:"k",ok:"k",oh:"o",owe:"o",pee:"p",queue:"q",cue:"q",are:"r",ar:"r",ess:"s",tee:"t",tea:"t",you:"u",vee:"v",ex:"x",why:"y",wye:"y",zee:"z",zed:"z",eye:"i",aye:"i",ay:"a",eh:"a",ee:"e",el:"l",em:"m",en:"n",ef:"f",aitch:"h",to:"t",too:"t",for:"f",four:"f",and:"n"};
+function parseSpoken(t){return t.toLowerCase().replace(/double[- ]?(you|u)/g,"w").replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean).map(x=>x.length==1?x:(LT[x]||x)).join("").toUpperCase()}
+let rec=null,listening=false,gotFinal=false,downAt=0,ignoreUp=false;
+function micMsg(t,bad){const e=$("mst");if(e){e.textContent=t;e.className="mst"+(bad?" bad":"")}}
+function stopRec(abort){try{if(rec)abort?rec.abort():rec.stop()}catch(e){}}
+function startListen(){
+  if(!SR){micMsg("Este navegador não reconhece voz. Use o Google Chrome ou digite a resposta.",1);return}
+  if(S.done!==undefined)return;
+  try{speechSynthesis.cancel()}catch(e){}
+  rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=4;rec.continuous=false;gotFinal=false;
+  rec.onstart=()=>{listening=true;$("mic")&&($("mic").classList.add("live"),$("mic").textContent="🎙 Ouvindo… solte ou toque para parar");micMsg("Soletre as letras: B, E, A, U…")};
+  rec.onresult=e=>{
+    const r=e.results[e.results.length-1];let L=parseSpoken(r[0].transcript);
+    if(r.isFinal){for(let i=0;i<r.length;i++){const p=parseSpoken(r[i].transcript);if(match(cur,p)){L=p;break}}}
+    const inp=$("in");if(inp)inp.value=L;micMsg("Ouvi: "+L.split("").join(" "));
+    if(r.isFinal){gotFinal=true;result(match(cur,L),false,false,L)}};
+  rec.onerror=e=>{const c=e.error;
+    if(c=="not-allowed"||c=="service-not-allowed")micMsg("O microfone está bloqueado. Toque no cadeado ao lado do endereço › Permissões › Microfone › Permitir. Se abriu o arquivo direto do celular, o Chrome pergunta toda vez; hospedando em https ele lembra da escolha.",1);
+    else if(c=="no-speech")micMsg("Não ouvi nada. Chegue mais perto e tente de novo.",1);
+    else if(c=="audio-capture")micMsg("Nenhum microfone encontrado.",1);
+    else if(c=="network")micMsg("O reconhecimento de voz precisa de internet.",1);
+    else if(c!="aborted")micMsg("Erro no microfone ("+c+"). Digite a resposta.",1)};
+  rec.onend=()=>{listening=false;const m=$("mic");if(m){m.classList.remove("live");m.textContent="🎤 Segure ou toque para falar"}
+    const i=$("in");if(!gotFinal&&S.done===undefined&&i&&i.value)micMsg("Confira as letras e toque em Conferir.")};
+  try{rec.start()}catch(e){micMsg("Não consegui ligar o microfone. Tente de novo.",1)}}
+function wireMic(){
+  const m=$("mic");if(!m)return;
+  m.oncontextmenu=e=>e.preventDefault();
+  m.onpointerdown=e=>{e.preventDefault();if(listening){stopRec();ignoreUp=true;return}ignoreUp=false;downAt=Date.now();startListen()};
+  m.onpointerup=()=>{if(ignoreUp)return;if(Date.now()-downAt>450)stopRec()}; // segurou: solta e para; tocou: continua ouvindo
+  m.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();listening?stopRec():startListen()}}}
+/* ---------- roleta ---------- */
+const cv=$("c"),ctx=cv.getContext("2d");
+function draw(){
+  const p=pool(),n=Math.max(p.length,1),s=2*Math.PI/n,R=340;
+  ctx.clearRect(0,0,680,680);
+  for(let i=0;i<n;i++){
+    ctx.beginPath();ctx.moveTo(R,R);ctx.arc(R,R,R-8,rot+i*s,rot+(i+1)*s);ctx.closePath();
+    ctx.fillStyle=p.length?cols[i%cols.length]:"#d9dcec";ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3;ctx.stroke();
+    if(p.length){ctx.save();ctx.translate(R,R);ctx.rotate(rot+(i+.5)*s);
+      ctx.fillStyle="#2b2f77";ctx.font="600 "+(n>24?20:n>14?26:32)+"px Fredoka,system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+      ctx.fillText(p[i][3],R-28,0);ctx.restore()}}
+  ctx.beginPath();ctx.arc(R,R,48,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=7;ctx.strokeStyle="#ffd23f";ctx.stroke();
+  ctx.fillStyle="#2b2f77";ctx.font="700 36px Fredoka,system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("ABC",R,R+2);
+  $("sOk").textContent="✅ "+ST.ok;$("sNo").textContent="❌ "+ST.no;$("sSt").textContent="🔥 "+ST.streak}
+function chips(){
+  const el=$("chips");el.innerHTML="";
+  for(const k in names){const b=document.createElement("button");b.className="chip"+(k==round?" on":"");
+    b.textContent=names[k]+(k==6?" ("+missed.size+")":"");
+    b.onclick=()=>{if(spinning)return;round=+k;exam=null;chips();draw();info();if(tab=="l")renderList()};el.appendChild(b)}}
+function info(){const n=examList().length;$("pinfo").textContent=n?"Prova com "+n+" palavras · "+names[round]:"Nenhuma palavra disponível neste filtro"}
+/* ---------- tempo ---------- */
+function stopT(){if(T){clearInterval(T);T=null}}
+function tick(){const e=$("tmr");if(e)e.textContent="⏱ "+left+" s"}
+function startT(){stopT();const t=+$("tm").value;if(!t)return;left=t;tick();
+  T=setInterval(()=>{left--;tick();if(left<=0){stopT();result(false,false,true)}},1000)}
+/* ---------- cartão da palavra ---------- */
+function present(){S={};const q=$("q").value;if(q!="m")say(cur[0]);if(q!="v")S.mean=true;render();startT()}
+function tiles(){
+  const w=cur[0],d=S.done!==undefined;
+  if(S.word||d)return w.split("").map(l=>'<div class="t'+(d?(S.done?" ok":""):"")+'">'+l+'</div>').join("");
+  if(S.hint)return w.split("").map((l,i)=>'<div class="t'+(i?"":" hi")+'">'+(i?"":l)+'</div>').join("");
+  return '<div class="hint" style="font-size:22px;letter-spacing:6px;margin:6px 0">• • • • •</div>'}
+function render(){
+  if(!cur)return;
+  const done=S.done!==undefined,am=$("am").value;
+  $("card").innerHTML='<div class="num">'+(exam?"Questão "+(exam.i+1)+" de "+exam.list.length:"Palavra nº "+cur[3]+" · "+names[cur[2]])+'</div><div class="timer" id="tmr"></div>'+
+   '<div class="tiles">'+tiles()+'</div>'+
+   '<div class="mean">'+(S.mean?cur[1]:"")+'</div><div class="hint">'+(S.hint&&!S.word?"Começa com "+cur[0][0]+" · "+cur[0].length+" letras":"")+'</div>'+
+   '<div class="row"><button id="b1">🔊 Ouvir</button><button id="b2">🐢 Devagar</button><button id="b3">🔤 Letra por letra</button><button id="b4">💡 Dica</button><button id="b5">🇧🇷 Significado</button></div>'+
+   (!done&&am!="1"?'<button class="mic" id="mic">🎤 Segure ou toque para falar</button><div class="mst" id="mst"></div>':'')+
+   (!done&&am!="3"?'<div class="ans"><input id="in" placeholder="Digite a soletração" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="ck">Conferir</button></div>':'')+
+   (!done?'<div class="self"><button id="sy">✅ Acertei</button><button id="sn">❌ Errei</button></div>':'')+
+   '<div class="fb '+(S.done===true?"ok":S.done===false?"no":"")+'">'+(S.fb||"")+'</div>'+
+   (done&&exam?'<button class="nx" id="nx">'+(exam.i+1<exam.list.length?"Próxima palavra":"Ver resultado")+'</button>':'')+
+   (!done&&!exam&&!S.word?'<div class="row"><button id="b6">👁 Ver palavra</button></div>':'');
+  if(left>0&&T)tick();
+  $("b1").onclick=()=>say(cur[0]);$("b2").onclick=()=>say(cur[0],.5);$("b3").onclick=()=>spellWord(cur[0]);
+  $("b4").onclick=()=>{S.hint=true;render()};$("b5").onclick=()=>{S.mean=true;render()};
+  if($("b6"))$("b6").onclick=()=>{S.word=true;render()};
+  if($("nx"))$("nx").onclick=nextQ;
+  if($("sy")){$("sy").onclick=()=>result(true,true);$("sn").onclick=()=>result(false,true)}
+  if($("ck")){const f=()=>result(match(cur,$("in").value),false,false,$("in").value);
+    $("ck").onclick=f;$("in").onkeydown=e=>{if(e.key=="Enter")f()}}
+  wireMic()}
+function result(good,self,timeout,ans){
+  if(S.done!==undefined)return;stopT();stopRec(true);
+  S.done=good;S.word=true;S.mean=true;
+  if(good){ST.ok++;ST.streak++;ST.best=Math.max(ST.best,ST.streak);missed.delete(cur[3]);S.fb="Muito bem! 🎉"+(ST.streak>=3?" Sequência de "+ST.streak+"!":"");if(exam)exam.score++}
+  else{ST.no++;ST.streak=0;missed.add(cur[3]);if(exam)exam.wrong.push(cur);
+    S.fb=timeout?"Tempo esgotado! O certo é "+cur[0]+".":self?"Sem problema, ela vai para a lista de erradas.":"Quase! O certo é "+cur[0]+(norm(ans)?" · você escreveu "+norm(ans):"")+"."}
+  saveM();saveS();chips();draw();render()}
+/* ---------- prova ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function examList(){const l=shuffle(W.filter(inRound)),n=+$("ex").value;return n>0?l.slice(0,n):l}
+function nextQ(){exam.i++;if(exam.i>=exam.list.length)return summary();cur=exam.list[exam.i];present()}
+function summary(){
+  stopT();const n=exam.list.length,pc=Math.round(exam.score/n*100),e=exam;
+  ST.hist.push({d:new Date().toLocaleDateString("pt-BR"),s:e.score,n:n});ST.hist=ST.hist.slice(-8);saveS();
+  const msg=pc>=90?"Excelente! Você está pronto(a) para o campeonato! 🏆":pc>=70?"Muito bom! Falta pouco. 👏":pc>=50?"Bom começo, continue treinando! 💪":"Vamos revisar as palavras e tentar de novo! 📚";
+  $("card").innerHTML='<div class="num">Resultado da prova</div><div class="sum">'+e.score+" / "+n+'</div><div class="mean">'+pc+"% de acertos</div><div class=\"hint\">"+msg+"</div>"+
+   (e.wrong.length?'<div style="margin-top:12px;text-align:left">'+e.wrong.map(w=>'<div class="li"><b>'+w[0]+'</b><span>'+w[1]+'</span><button data-s="'+w[0]+'">🔊</button></div>').join("")+'</div>':"")+
+   '<div class="row"><button id="again">🔁 Refazer</button>'+(e.wrong.length?'<button id="only">Treinar só as erradas</button>':"")+'</div>';
+  $("card").onclick=ev=>{const s=ev.target.dataset.s;if(s)say(s)};
+  $("again").onclick=startExam;
+  if($("only"))$("only").onclick=()=>{round=6;chips();info();startExam()};
+  exam=null}
+function startExam(){const l=examList();if(!l.length){status("Nenhuma palavra neste filtro.");return}
+  exam={list:l,i:0,score:0,wrong:[]};cur=l[0];present()}
+/* ---------- lista e progresso ---------- */
+function renderList(){
+  $("hw").classList.toggle("on",hideW);$("hm").classList.toggle("on",hideM);
+  $("list").innerHTML=W.filter(inRound).map(w=>'<div class="li"><i>'+w[3]+'</i><b data-r="'+w[3]+'">'+(hideW?"• • • • •":w[0])+'</b><span data-r="'+w[3]+'">'+(hideM?"• • •":w[1])+'</span><button data-s="'+w[0]+'">🔊</button></div>').join("")||'<div class="info">Nenhuma palavra neste filtro</div>'}
+$("list").onclick=e=>{const s=e.target.dataset.s;if(s){say(s);return}
+  const r=e.target.dataset.r;if(r){const w=W[r-1];e.target.textContent=e.target.tagName=="B"?w[0]:w[1]}};
+$("hw").onclick=()=>{hideW=!hideW;renderList()};$("hm").onclick=()=>{hideM=!hideM;renderList()};
+function renderProg(){
+  const t=ST.ok+ST.no,pc=t?Math.round(ST.ok/t*100):0;
+  $("vG").innerHTML='<div class="grid"><div><b>'+ST.ok+'</b><span>acertos</span></div><div><b>'+ST.no+'</b><span>erros</span></div><div><b>'+pc+'%</b><span>aproveitamento</span></div><div><b>🔥 '+ST.best+'</b><span>melhor sequência</span></div></div>'+
+   '<div class="info" style="margin-top:14px"><b>Últimas provas</b></div>'+
+   (ST.hist.length?ST.hist.slice().reverse().map(h=>'<div class="li"><b>'+h.s+" / "+h.n+'</b><span>'+Math.round(h.s/h.n*100)+'%</span><i style="width:auto">'+h.d+'</i></div>').join(""):'<div class="info">Faça uma prova para ver seu histórico.</div>')+
+   '<div class="info" style="margin-top:10px">Palavras para revisar: <b>'+missed.size+'</b></div>'}
+/* ---------- abas e eventos ---------- */
+$("tabs").onclick=e=>{
+  const t=e.target.dataset.t;if(!t||spinning)return;
+  tab=t;exam=null;cur=null;stopT();stopRec(true);
+  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));
+  ["R","P","L","G"].forEach(k=>$("v"+k).classList.toggle("hid",t!=k.toLowerCase()));
+  $("card").classList.toggle("hid",t=="l"||t=="g");
+  $("card").innerHTML='<div class="num">'+(t=="r"?"Gire a roleta para sortear uma palavra":"Toque em Começar prova")+'</div>';
+  if(t=="l")renderList();if(t=="g")renderProg();info()};
+$("start").onclick=startExam;
+$("spin").onclick=()=>{
+  if(spinning)return;const p=pool();stopT();
+  if(!p.length){$("card").innerHTML='<div class="num">'+(round==6?"Você não tem palavras erradas. Parabéns! 🎉":"Acabaram as palavras! Abra Configurações e toque em Reiniciar.")+'</div>';return}
+  const i=Math.floor(Math.random()*p.length),TP=Math.PI*2,s=TP/p.length;
+  spinning=true;$("spin").disabled=true;
+  const target=1.5*Math.PI-(i+.5)*s+(Math.random()-.5)*s*.6,r0=rot,
+  delta=(((target-r0)%TP)+TP)%TP+TP*(5+Math.floor(Math.random()*3)),dur=4300,t0=performance.now();
+  $("card").innerHTML='<div class="num">Girando…</div>';
+  (function f(t){const k=Math.min((t-t0)/dur,1);rot=r0+delta*(1-Math.pow(1-k,3.2));draw();
+    if(k<1)requestAnimationFrame(f);
+    else{spinning=false;$("spin").disabled=false;cur=p[i];used.add(cur[3]);present()}})(t0)};
+$("test").onclick=()=>{if(!diag())say("Hello! The sound is working.")};
+$("reset").onclick=()=>{if(spinning||!confirm("Zerar placar, sorteios e palavras erradas?"))return;used.clear();ST={ok:0,no:0,streak:0,best:0,hist:[]};cur=null;exam=null;stopT();missed.clear();saveM();saveS();chips();draw();$("card").innerHTML='<div class="num">Tudo zerado! Bons estudos.</div>'};
+$("norep").onchange=()=>{saveSet();draw()};
+loadSet();chips();draw();info();
+</script>
+</body>
+</html>
